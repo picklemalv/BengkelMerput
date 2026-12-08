@@ -1,0 +1,11 @@
+# depslib dependency file v1.0
+1740933562 source:d:\cppprojects\bengkelmerput\main.cpp
+	<iostream>
+
+1796749400 source:d:\cppprojects\bengkelmerput\src\bengkel.cpp
+	"Bengkel.h"
+
+1796749388 d:\cppprojects\bengkelmerput\include\bengkel.h
+	<iostream>
+	<string>
+
