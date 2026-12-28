@@ -93,8 +93,8 @@ int main() {
             case 2:
                 do {
                     cout << "\n========== MENU SERVIS ==========\n"
-                         << "1. Tambah motor (Enqueue)\n"
-                         << "2. Selesaikan motor (Dequeue)\n"
+                         << "1. Tambah motor\n"
+                         << "2. Selesaikan motor\n"
                          << "3. Cari motor\n"
                          << "4. Tampilkan motor\n"
                          << "0. Kembali\n"
