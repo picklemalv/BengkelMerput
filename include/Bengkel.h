@@ -4,60 +4,60 @@
 #include <string>
 using namespace std;
 
-struct bike;
-typedef bike* adrBike;
 
-struct infoBike{
+struct Infotype_Bike {
     string name;
     double cc;
     string problems;
 };
 
-struct bike{
-    infoBike info;
-    adrBike next;
+typedef struct Elm_Queue *Adr_Queue;
+
+struct Elm_Queue {
+    Infotype_Bike info;
+    Adr_Queue next;
+    Adr_Queue prev;
 };
 
-struct queueBike{
-    adrBike front;
-    adrBike rear;
+struct Queue {
+    Adr_Queue head;
+    Adr_Queue tail;
 };
 
-struct mechanic;
-typedef mechanic* adrMechanic;
-
-struct infoMechanic{
+struct Infotype_Mechanic {
     string name;
     double handleCC;
-    queueBike bikes;
 };
 
-struct mechanic{
-    adrMechanic prev;
-    infoMechanic info;
-    adrMechanic next;
+typedef struct Elm_Mechanic *Adr_Mechanic;
+
+struct Elm_Mechanic {
+    Infotype_Mechanic info;
+    Adr_Mechanic next;
+    Queue bike;
 };
 
-struct listMechanic{
-    adrMechanic first;
-    adrMechanic last;
+struct List_Mechanic {
+    Adr_Mechanic first;
 };
 
-// Parent List
-void createParent(listMechanic &L);
-adrMechanic findParent(listMechanic L, string name);
-void insertParent(listMechanic &L, string name, double handleCC);
-void deleteParent(listMechanic &L, string name);
-void printParent(listMechanic L);
 
-// Child List / Queue
-adrBike createChild(string name, double cc, string problems);
-adrBike findChild(adrMechanic P, string name);
-void insertChild(adrMechanic P, string name, double cc, string problems);
-void deleteChild(adrMechanic P, string name);
-void printChild(adrMechanic P);
+Queue createQueue();
+bool isEmpty(Queue Q);
+Adr_Queue allocate_bike(Infotype_Bike x);
+void enqueue(Queue &Q, Adr_Queue P);
+void dequeue(Queue &Q, Adr_Queue &P);
+Adr_Queue front(Queue Q);
+int size(Queue Q);
+void createList(List_Mechanic &L);
+Adr_Mechanic allocate_mechanic(Infotype_Mechanic x);
+Adr_Mechanic search_mechanic(List_Mechanic L, string name);
+void insert_last_mechanic(List_Mechanic &L, Adr_Mechanic P);
+void del_mechanic(List_Mechanic &L, string name);
+bool add_bike(List_Mechanic &L, string name, Infotype_Bike x);
+void del_bike(List_Mechanic &L, string name);
+Adr_Queue search_bike(List_Mechanic L, string name, string bike);
+void print_bike(Adr_Mechanic P);
+void print_all(List_Mechanic L);
 
-// Multi Linked List
-void printAll(listMechanic L);
-
-#endif // BENGKEL_H
+#endif
