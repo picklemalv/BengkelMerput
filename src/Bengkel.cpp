@@ -1,6 +1,5 @@
 #include "Bengkel.h"
 
-// ================= QUEUE =================
 Queue createQueue() {
     Queue Q;
     Q.head = NULL;
@@ -59,7 +58,6 @@ int size(Queue Q) {
     return result;
 }
 
-// ================= LIST MEKANIK =================
 void createList(List_Mechanic &L) {
     L.first = NULL;
 }
@@ -98,13 +96,11 @@ void del_mechanic(List_Mechanic &L, string name) {
         cout << "Mekanik tidak ditemukan\n";
         return;
     }
-    // kosongkan queue motor
     Adr_Queue R;
     while (!isEmpty(P->bike)) {
         dequeue(P->bike, R);
         delete R;
     }
-    // hapus mekanik dari list
     if (P == L.first) {
         L.first = P->next;
     } else {
@@ -118,7 +114,6 @@ void del_mechanic(List_Mechanic &L, string name) {
     cout << "Mekanik dihapus\n";
 }
 
-// ================= MLL =================
 bool add_bike(List_Mechanic &L, string name, Infotype_Bike x) {
     Adr_Mechanic P = search_mechanic(L, name);
     if (P == NULL) {

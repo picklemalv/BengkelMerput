@@ -6,7 +6,6 @@ int main() {
     List_Mechanic L;
     createList(L);
 
-    // data awal: 3 parent, 5 child
     insert_last_mechanic(L, allocate_mechanic({"John", 160}));
     insert_last_mechanic(L, allocate_mechanic({"Errick", 600}));
     insert_last_mechanic(L, allocate_mechanic({"Paul", 1400}));
@@ -144,7 +143,6 @@ int main() {
                             p = L.first;
 
                             while (p != NULL) {
-                                cout << "\nMekanik: " << p->info.name << endl;
                                 print_bike(p);
                                 p = p->next;
                             }
